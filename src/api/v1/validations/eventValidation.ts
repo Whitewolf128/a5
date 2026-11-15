@@ -8,21 +8,26 @@ export const postSchemas = {
         body: Joi.object({
             name: Joi.string().required().min(3).max(80),
             capacity: Joi.number().required().integer().min(5).positive(),
-            registrationCount: Joi.number().required().integer().max(100).positive().precision(2),
+            registrationCount: Joi.number().optional().integer().max(100).positive().precision(2).default(0),
             date: Joi.date().required().greater('now'),
-            status:  Joi.string().required().valid("active", "cancelled", "completed"),
-            category:  Joi.string().required().valid("conference", "workshop", "meetup", "seminar", "general"),
+            status:  Joi.string().optional().valid("active", "cancelled", "completed").default("active"),
+            category:  Joi.string().optional().valid("conference", "workshop", "meetup", "seminar", "general").default("general"),
+            content: Joi.string().optional().messages({
+                "any.required": "Content is required",
+                "string.empty": "Content cannot be empty",
+            }),
         }),
     },
-  
 
     // PUT /posts/:id - Update post
     update: {
+        body: Joi.object({
             name: Joi.string().required().min(3).max(80),
             capacity: Joi.number().required().integer().min(5).positive(),
-            registrationCount: Joi.number().required().integer().max(100).positive().precision(2),
+            registrationCount: Joi.number().optional().integer().max(100).positive().precision(2).default(0),
             date: Joi.date().required().greater('now'),
-            status:  Joi.string().required().valid("active", "cancelled", "completed"),
-            category:  Joi.string().required().valid("conference", "workshop", "meetup", "seminar", "general"),
+            status: Joi.string().optional().valid("active", "cancelled", "completed").default("active"),
+            category: Joi.string().optional().valid("conference", "workshop", "meetup", "seminar", "general").default("general"),
+        }),
     },
 };
