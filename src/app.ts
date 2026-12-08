@@ -49,6 +49,7 @@ app.use("/api/v1/", eventRouter);
 
 // Setup Swagger
 setupSwagger(app);
+
 // Route Imports END
 
 export default app;
