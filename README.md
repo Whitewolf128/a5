@@ -1,6 +1,6 @@
 1. git init
-2. git clone https://github.com/Whitewolf128/comp-3018-assignment1.git
-3. git remote add origin https://github.com/Whitewolf128/comp-3018-assignment1.git
+2. git clone https://github.com/Whitewolf128/comp-3018-assignment1.git as example assignment 5 copy this project.
+3. git remote add origin https://github.com/Whitewolf128/comp-3018-assignment1.git as example
 4. git add .
 5. git commit -m "Initial commit"
 6.git push -u origin main

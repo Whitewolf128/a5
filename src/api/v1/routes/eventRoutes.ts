@@ -10,7 +10,7 @@ const eventRouter: Router = express.Router();
 // Define routes for the event resource
 eventRouter.get("/events", getAllEventsController);
 eventRouter.post("/events", validateRequest(postSchemas.create), createEventsController);
-eventRouter.put("/events/:id", updateEventController);
+eventRouter.put("/events/:id", validateRequest(postSchemas.update), updateEventController);
 eventRouter.delete("/events/:id", deleteEventController);
 eventRouter.get("/events/:id", getEventsByIdController);
 
