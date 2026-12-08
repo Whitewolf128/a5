@@ -2,6 +2,7 @@
 import express, { Express } from "express";
 import morgan from "morgan";
 import eventRouter from "./api/v1/routes/eventRoutes";
+import setupSwagger from "../config/swagger";
 
 // initialize the express application
 const app: Express = express();
@@ -46,6 +47,8 @@ app.get("/api/v1/health", (req, res) => {
 // "/api/v1" prefixes all versioned API routes
 app.use("/api/v1/", eventRouter);
 
+// Setup Swagger
+setupSwagger(app);
 // Route Imports END
 
 export default app;
